@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AciPdfIntelligence.App/AciPdfIntelligence.App.csproj" />
+  </Folder>
+</Solution>

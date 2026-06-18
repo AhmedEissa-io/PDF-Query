@@ -1,0 +1,37 @@
+﻿{
+    "parsing_model":  {
+                          "model":  "qwen2.5-coder:7b",
+                          "provider":  "Ollama"
+                      },
+    "pdf_path":  "C:\\Users\\ahmed\\Downloads\\1.pdf",
+    "query_model":  {
+                        "model":  "qwen2.5-coder:7b",
+                        "provider":  "Ollama"
+                    },
+    "document_id":  "smoke-doc",
+    "command":  "query",
+    "question":  "What does this document say?",
+    "providers":  {
+                      "openai":  {
+                                     "base_url":  "https://api.openai.com/v1",
+                                     "default_model":  "gpt-5-mini",
+                                     "api_key":  "",
+                                     "organization":  ""
+                                 },
+                      "anthropic":  {
+                                        "base_url":  "https://api.anthropic.com/v1",
+                                        "default_model":  "claude-3-7-sonnet-latest",
+                                        "api_key":  "",
+                                        "organization":  ""
+                                    },
+                      "ollama":  {
+                                     "base_url":  "http://localhost:11434",
+                                     "default_model":  "qwen2.5-coder:7b",
+                                     "api_key":  "",
+                                     "organization":  ""
+                                 }
+                  },
+    "project_directory":  "C:\\Users\\ahmed\\OneDrive\\Desktop\\Codex Projects\\ACI Trial 2\\smoke-output",
+    "max_results":  5,
+    "tesseract_path":  ""
+}

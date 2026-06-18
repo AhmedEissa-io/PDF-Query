@@ -1,0 +1,125 @@
+<UserControl x:Class="AciPdfIntelligence.App.Views.ProcessingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Padding="20"
+                    Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="16">
+                <StackPanel>
+                    <TextBlock FontSize="22" FontWeight="SemiBold" Text="Processing Monitor" />
+                    <TextBlock Margin="0,8,0,0"
+                               Foreground="{StaticResource MutedBrush}"
+                               Text="{Binding ProjectPath}" />
+                    <TextBlock Margin="0,14,0,0" FontWeight="SemiBold" Text="{Binding Stage}" />
+                    <TextBlock Margin="0,4,0,12" Text="{Binding Message}" TextWrapping="Wrap" />
+                    <ProgressBar Height="16" Maximum="1" Value="{Binding Progress}" />
+                    <StackPanel Margin="0,14,0,0" Orientation="Horizontal">
+                        <Button Width="140"
+                                Content="Cancel Run"
+                                Command="{Binding CancelCommand}" />
+                    </StackPanel>
+                    <Border Margin="0,16,0,0"
+                            Padding="14"
+                            Background="#FFFDF1F1"
+                            BorderBrush="#FFE7B8B8"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel>
+                            <TextBlock FontSize="16" FontWeight="SemiBold" Text="Copy Error Details" />
+                            <TextBlock Margin="0,6,0,0"
+                                       Foreground="{StaticResource MutedBrush}"
+                                       Text="If something fails, use this button and paste the copied report here." />
+                            <Button Width="170"
+                                    Margin="0,12,0,0"
+                                    Content="Copy Error Details"
+                                    Command="{Binding CopyErrorDetailsCommand}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1"
+                    Margin="16,0,0,0"
+                    Padding="20"
+                    Background="{StaticResource AccentSoftBrush}"
+                    CornerRadius="16">
+                <StackPanel>
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Text="What Runs Here" />
+                    <TextBlock Margin="0,12,0,0"
+                               TextWrapping="Wrap"
+                               Text="1. PDF parse and OCR fallback&#x0a;2. Structured object validation&#x0a;3. Relationship graph build&#x0a;4. Hybrid retrieval index build" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="1"
+                Margin="0,16,0,0"
+                Padding="16"
+                Background="{StaticResource CardBackgroundBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock FontSize="18" FontWeight="SemiBold" Text="Worker Log Stream" />
+                <TextBox Grid.Row="1"
+                         Margin="0,12,0,0"
+                         MinHeight="140"
+                         MaxHeight="220"
+                         Padding="12"
+                         AcceptsReturn="True"
+                         IsReadOnly="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibilityConverter}}"
+                         Text="{Binding ErrorDetails}" />
+                <ListBox Grid.Row="2" Margin="0,12,0,0" ItemsSource="{Binding Logs}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,0,8"
+                                    Padding="12"
+                                    CornerRadius="10">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="#F7F9FC" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsError}" Value="True">
+                                                <Setter Property="Background" Value="#FFF8EAEA" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold" Text="{Binding Stage}" />
+                                    <TextBlock Margin="0,2,0,0" Text="{Binding Message}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

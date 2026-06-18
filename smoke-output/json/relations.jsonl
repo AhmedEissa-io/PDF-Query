@@ -1,0 +1,9 @@
+{"id":"REL_00001","source_id":"CL_2","target_id":"DEF_CL_2_001","relation_type":"defines","evidence_text":"دجوي لا","confidence":0.92}
+{"id":"REL_00002","source_id":"CL_2","target_id":"DEF_CL_2_002","relation_type":"defines","evidence_text":"معن","confidence":0.92}
+{"id":"REL_00003","source_id":"CL_2","target_id":"DEF_CL_2_003","relation_type":"defines","evidence_text":"neck Basic - White - M x 1 (crwnk-wht","confidence":0.92}
+{"id":"REL_00004","source_id":"CL_2","target_id":"DEF_CL_2_004","relation_type":"defines","evidence_text":"Customer Notes","confidence":0.92}
+{"id":"REL_00005","source_id":"CL_2","target_id":"DEF_CL_2_005","relation_type":"defines","evidence_text":"هيريملا  -  الزيتون","confidence":0.92}
+{"id":"REL_00006","source_id":"CL_2","target_id":"DEF_CL_2_006","relation_type":"defines","evidence_text":"FM","confidence":0.92}
+{"id":"REL_00007","source_id":"CL_2","target_id":"DEF_CL_2_007","relation_type":"defines","evidence_text":"fkzd4n-6d","confidence":0.92}
+{"id":"REL_00008","source_id":"CL_2","target_id":"DEF_CL_2_008","relation_type":"defines","evidence_text":"Created","confidence":0.92}
+{"id":"REL_00009","source_id":"CL_P0001_001","target_id":"TBL_P0001_001","relation_type":"has_table","evidence_text":"Table on page 1","confidence":0.88}

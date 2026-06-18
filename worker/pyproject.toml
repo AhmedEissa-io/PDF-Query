@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=70", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aci-worker"
+version = "0.1.0"
+description = "Local worker for ACI PDF intelligence desktop app"
+requires-python = ">=3.14"
+dependencies = [
+  "pydantic>=2.11.0",
+  "requests>=2.32.0",
+  "PyMuPDF>=1.26.0",
+  "pdfplumber>=0.11.0",
+  "Pillow>=11.0.0",
+  "pytesseract>=0.3.13",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]

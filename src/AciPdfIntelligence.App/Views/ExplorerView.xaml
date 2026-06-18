@@ -1,0 +1,224 @@
+<UserControl x:Class="AciPdfIntelligence.App.Views.ExplorerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Padding="18"
+                Background="{StaticResource AccentSoftBrush}"
+                CornerRadius="16">
+            <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
+        </Border>
+
+        <TabControl Grid.Row="1"
+                    Margin="0,16,0,0"
+                    SelectedIndex="{Binding SelectedTabIndex}">
+            <TabItem Header="Page Coverage">
+                <DataGrid ItemsSource="{Binding PageInsights}"
+                          SelectedItem="{Binding SelectedPageInsight}"
+                          IsReadOnly="True"
+                          AutoGenerateColumns="False"
+                          HeadersVisibility="Column"
+                          RowDetailsVisibilityMode="VisibleWhenSelected"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Page" Binding="{Binding PageNumber}" Width="80" />
+                        <DataGridTextColumn Header="Coverage" Binding="{Binding CoveragePercent, StringFormat={}{0:F0}%}" Width="100" />
+                        <DataGridTextColumn Header="Kinds Parsed" Binding="{Binding KindsSummary}" Width="240" />
+                        <DataGridTextColumn Header="Text Lines" Binding="{Binding TextLineCount}" Width="90" />
+                        <DataGridTextColumn Header="Structured Items" Binding="{Binding StructuredItemCount}" Width="120" />
+                        <DataGridTextColumn Header="Avg Confidence" Binding="{Binding AverageConfidence, StringFormat={}{0:F2}}" Width="110" />
+                        <DataGridTextColumn Header="Clauses" Binding="{Binding ClauseCount}" Width="80" />
+                        <DataGridTextColumn Header="Definitions" Binding="{Binding DefinitionCount}" Width="90" />
+                        <DataGridTextColumn Header="Tables" Binding="{Binding TableCount}" Width="70" />
+                        <DataGridTextColumn Header="Figures" Binding="{Binding FigureCount}" Width="70" />
+                        <DataGridTextColumn Header="Equations" Binding="{Binding EquationCount}" Width="90" />
+                    </DataGrid.Columns>
+                    <DataGrid.RowDetailsTemplate>
+                        <DataTemplate>
+                            <Border Margin="8" Padding="12" Background="#FFF7F9FC" CornerRadius="10">
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold" Text="Coverage Details" />
+                                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding KindsSummary, StringFormat=Kinds parsed: {0}}" />
+                                    <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" Text="{Binding AverageConfidence, StringFormat=Average confidence: {0:F2}}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </DataGrid.RowDetailsTemplate>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Clauses">
+                <DataGrid ItemsSource="{Binding Clauses}"
+                          SelectedItem="{Binding SelectedClause}"
+                          IsReadOnly="True"
+                          AutoGenerateColumns="False"
+                          HeadersVisibility="Column"
+                          RowDetailsVisibilityMode="VisibleWhenSelected"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="180" />
+                        <DataGridTextColumn Header="Clause" Binding="{Binding ClauseNumber}" Width="120" />
+                        <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*" />
+                        <DataGridTextColumn Header="Page" Binding="{Binding PageStart}" Width="80" />
+                        <DataGridTextColumn Header="Confidence" Binding="{Binding Confidence.Overall, StringFormat={}{0:F2}}" Width="100" />
+                    </DataGrid.Columns>
+                    <DataGrid.RowDetailsTemplate>
+                        <DataTemplate>
+                            <Border Margin="8" Padding="12" Background="#FFF7F9FC" CornerRadius="10">
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold" Text="Clause Text" />
+                                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding CleanedText}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </DataGrid.RowDetailsTemplate>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Equations">
+                <DataGrid ItemsSource="{Binding Equations}"
+                          SelectedItem="{Binding SelectedEquation}"
+                          IsReadOnly="True"
+                          AutoGenerateColumns="False"
+                          HeadersVisibility="Column"
+                          RowDetailsVisibilityMode="VisibleWhenSelected"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="180" />
+                        <DataGridTextColumn Header="Equation" Binding="{Binding EquationText}" Width="*" />
+                        <DataGridTextColumn Header="Clause" Binding="{Binding SourceClauseId}" Width="180" />
+                        <DataGridTextColumn Header="Page" Binding="{Binding PageStart}" Width="80" />
+                    </DataGrid.Columns>
+                    <DataGrid.RowDetailsTemplate>
+                        <DataTemplate>
+                            <Border Margin="8" Padding="12" Background="#FFF7F9FC" CornerRadius="10">
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold" Text="Equation Context" />
+                                    <TextBlock Margin="0,8,0,0" FontFamily="Consolas" TextWrapping="Wrap" Text="{Binding EquationText}" />
+                                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding ContextText}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </DataGrid.RowDetailsTemplate>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Tables">
+                <DataGrid ItemsSource="{Binding Tables}"
+                          SelectedItem="{Binding SelectedTable}"
+                          IsReadOnly="True"
+                          AutoGenerateColumns="False"
+                          HeadersVisibility="Column"
+                          RowDetailsVisibilityMode="VisibleWhenSelected"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="180" />
+                        <DataGridTextColumn Header="Caption" Binding="{Binding Caption}" Width="*" />
+                        <DataGridTextColumn Header="Clause" Binding="{Binding SourceClauseId}" Width="180" />
+                        <DataGridTextColumn Header="Page" Binding="{Binding PageStart}" Width="80" />
+                    </DataGrid.Columns>
+                    <DataGrid.RowDetailsTemplate>
+                        <DataTemplate>
+                            <Border Margin="8" Padding="12" Background="#FFF7F9FC" CornerRadius="10">
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold" Text="Table Content" />
+                                    <TextBlock Margin="0,8,0,0" FontFamily="Consolas" TextWrapping="Wrap" Text="{Binding TableMarkdown}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </DataGrid.RowDetailsTemplate>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Definitions">
+                <DataGrid ItemsSource="{Binding Definitions}"
+                          SelectedItem="{Binding SelectedDefinition}"
+                          IsReadOnly="True"
+                          AutoGenerateColumns="False"
+                          HeadersVisibility="Column"
+                          RowDetailsVisibilityMode="VisibleWhenSelected"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="180" />
+                        <DataGridTextColumn Header="Term" Binding="{Binding Term}" Width="220" />
+                        <DataGridTextColumn Header="Definition" Binding="{Binding DefinitionText}" Width="*" />
+                        <DataGridTextColumn Header="Clause" Binding="{Binding SourceClauseId}" Width="180" />
+                    </DataGrid.Columns>
+                    <DataGrid.RowDetailsTemplate>
+                        <DataTemplate>
+                            <Border Margin="8" Padding="12" Background="#FFF7F9FC" CornerRadius="10">
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold" Text="Definition Detail" />
+                                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding DefinitionText}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </DataGrid.RowDetailsTemplate>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Figures">
+                <DataGrid ItemsSource="{Binding Figures}"
+                          SelectedItem="{Binding SelectedFigure}"
+                          IsReadOnly="True"
+                          AutoGenerateColumns="False"
+                          HeadersVisibility="Column"
+                          RowDetailsVisibilityMode="VisibleWhenSelected"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="180" />
+                        <DataGridTextColumn Header="Caption" Binding="{Binding Caption}" Width="*" />
+                        <DataGridTextColumn Header="Image Path" Binding="{Binding ImagePath}" Width="280" />
+                        <DataGridTextColumn Header="Page" Binding="{Binding PageStart}" Width="80" />
+                    </DataGrid.Columns>
+                    <DataGrid.RowDetailsTemplate>
+                        <DataTemplate>
+                            <Border Margin="8" Padding="12" Background="#FFF7F9FC" CornerRadius="10">
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold" Text="Figure Detail" />
+                                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding Caption}" />
+                                    <TextBlock Margin="0,8,0,0" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Text="{Binding ImagePath}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </DataGrid.RowDetailsTemplate>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Relations">
+                <DataGrid ItemsSource="{Binding Relationships}"
+                          SelectedItem="{Binding SelectedRelationship}"
+                          IsReadOnly="True"
+                          AutoGenerateColumns="False"
+                          HeadersVisibility="Column"
+                          RowDetailsVisibilityMode="VisibleWhenSelected"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Source" Binding="{Binding SourceId}" Width="180" />
+                        <DataGridTextColumn Header="Relation" Binding="{Binding RelationType}" Width="160" />
+                        <DataGridTextColumn Header="Target" Binding="{Binding TargetId}" Width="180" />
+                        <DataGridTextColumn Header="Confidence" Binding="{Binding Confidence, StringFormat={}{0:F2}}" Width="100" />
+                    </DataGrid.Columns>
+                    <DataGrid.RowDetailsTemplate>
+                        <DataTemplate>
+                            <Border Margin="8" Padding="12" Background="#FFF7F9FC" CornerRadius="10">
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold" Text="Relationship Evidence" />
+                                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding EvidenceText}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </DataGrid.RowDetailsTemplate>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

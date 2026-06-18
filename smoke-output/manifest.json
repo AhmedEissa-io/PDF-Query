@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "document_id": "smoke-output",
+  "project_directory": "C:\\Users\\ahmed\\OneDrive\\Desktop\\Codex Projects\\ACI Trial 2\\smoke-output",
+  "pdf_path": "C:\\Users\\ahmed\\Downloads\\1.pdf",
+  "status": "vectors-ready",
+  "created_at_utc": "2026-04-09T01:02:39.144391+00:00",
+  "updated_at_utc": "2026-04-09T01:03:03.715905+00:00",
+  "object_counts": {
+    "tables": 1,
+    "definitions": 8,
+    "clauses": 2,
+    "chunks": 2,
+    "relations": 9,
+    "vectors": 2
+  }
+}
